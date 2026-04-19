@@ -1,0 +1,13 @@
+spawn /opt/homebrew/bin/gh auth login -w -p https -h github.com
+
+expect {
+    "Authenticate Git" {
+        send "Y\r"
+        exp_continue
+    }
+    "Press Enter to open github.com in your browser" {
+        send "\r"
+        exp_continue
+    }
+    eof
+}
