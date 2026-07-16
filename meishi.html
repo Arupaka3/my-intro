@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>名刺 — 比志 佳代</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: A4 portrait; margin: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: #ddd;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.a4 {
+  width: 210mm;
+  height: 297mm;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  position: relative;
+}
+
+.row {
+  display: flex;
+  gap: 0;
+}
+
+.card {
+  width: 91mm;
+  height: 55mm;
+  border: 0.5px dashed #ccc;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== 表面 ===== */
+.card-front {
+  background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 40%, #388e3c 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5mm 6mm;
+}
+
+.card-front .accent-line {
+  width: 12mm;
+  height: 0.8mm;
+  background: rgba(255,255,255,0.5);
+  border-radius: 1mm;
+  margin-bottom: 3mm;
+}
+
+.card-front .name-ja {
+  font-size: 16pt;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+}
+
+.card-front .name-handle {
+  font-size: 7pt;
+  font-weight: 600;
+  opacity: 0.7;
+  margin-top: 1.5mm;
+  font-family: 'JetBrains Mono', 'Noto Sans JP', sans-serif;
+}
+
+.card-front .affiliation {
+  font-size: 6.5pt;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-top: 4mm;
+  line-height: 1.6;
+}
+
+.card-front .deco {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30mm;
+  height: 100%;
+  background: rgba(255,255,255,0.04);
+  clip-path: polygon(40% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.card-front .deco-dot {
+  position: absolute;
+  bottom: 4mm;
+  right: 5mm;
+  width: 3mm;
+  height: 3mm;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+}
+
+/* ===== 裏面 ===== */
+.card-back {
+  background: #fff;
+  color: #333;
+  display: flex;
+  align-items: center;
+  padding: 5mm 6mm;
+  gap: 4mm;
+}
+
+.card-back .back-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-back .back-label {
+  font-size: 5.5pt;
+  font-weight: 800;
+  color: #2e7d32;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.5mm;
+}
+
+.card-back .back-email {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.5pt;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.6;
+}
+
+.card-back .back-name-small {
+  font-size: 6pt;
+  color: #999;
+  margin-top: 3mm;
+  font-weight: 600;
+}
+
+.card-back .green-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1.5mm;
+  background: linear-gradient(90deg, #1b5e20, #4caf50);
+}
+
+.card-back .back-right {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-back .qr-wrap {
+  width: 22mm;
+  height: 22mm;
+  border: 1px solid #e0e0e0;
+  border-radius: 2mm;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1mm;
+}
+
+.card-back .qr-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-back .qr-label {
+  font-size: 5pt;
+  color: #999;
+  font-weight: 700;
+  margin-top: 1mm;
+  text-align: center;
+}
+
+@media print {
+  body { background: none; padding: 0; }
+  .card { border: 0.3px dashed #ddd; }
+}
+</style>
+</head>
+<body>
+
+<div class="a4">
+
+  <!-- 1段目: 表 + 裏 -->
+  <div class="row">
+    <div class="card card-front">
+      <div class="deco"></div>
+      <div class="deco-dot"></div>
+      <div class="accent-line"></div>
+      <div class="name-ja">比志 佳代</div>
+      <div class="name-handle">web3: ウォーターサーバー</div>
+      <div class="affiliation">千葉工業大学<br>情報変革科学部 情報工学科</div>
+    </div>
+    <div class="card card-back">
+      <div class="green-bar"></div>
+      <div class="back-left">
+        <div class="back-label">Contact</div>
+        <div class="back-email">s24g1115nm@chibatech.ac.jp</div>
+        <div class="back-name-small">比志 佳代 ── 千葉工業大学</div>
+      </div>
+      <div class="back-right">
+        <div class="qr-wrap"><img src="assets/qr_card.png" alt="デジタル名刺 QR"></div>
+        <div class="qr-label">デジタル名刺</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2段目 -->
+  <div class="row">
+    <div class="card card-front">
+      <div class="deco"></div>
+      <div class="deco-dot"></div>
+      <div class="accent-line"></div>
+      <div class="name-ja">比志 佳代</div>
+      <div class="name-handle">web3: ウォーターサーバー</div>
+      <div class="affiliation">千葉工業大学<br>情報変革科学部 情報工学科</div>
+    </div>
+    <div class="card card-back">
+      <div class="green-bar"></div>
+      <div class="back-left">
+        <div class="back-label">Contact</div>
+        <div class="back-email">s24g1115nm@chibatech.ac.jp</div>
+        <div class="back-name-small">比志 佳代 ── 千葉工業大学</div>
+      </div>
+      <div class="back-right">
+        <div class="qr-wrap"><img src="assets/qr_card.png" alt="デジタル名刺 QR"></div>
+        <div class="qr-label">デジタル名刺</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3段目 -->
+  <div class="row">
+    <div class="card card-front">
+      <div class="deco"></div>
+      <div class="deco-dot"></div>
+      <div class="accent-line"></div>
+      <div class="name-ja">比志 佳代</div>
+      <div class="name-handle">web3: ウォーターサーバー</div>
+      <div class="affiliation">千葉工業大学<br>情報変革科学部 情報工学科</div>
+    </div>
+    <div class="card card-back">
+      <div class="green-bar"></div>
+      <div class="back-left">
+        <div class="back-label">Contact</div>
+        <div class="back-email">s24g1115nm@chibatech.ac.jp</div>
+        <div class="back-name-small">比志 佳代 ── 千葉工業大学</div>
+      </div>
+      <div class="back-right">
+        <div class="qr-wrap"><img src="assets/qr_card.png" alt="デジタル名刺 QR"></div>
+        <div class="qr-label">デジタル名刺</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4段目 -->
+  <div class="row">
+    <div class="card card-front">
+      <div class="deco"></div>
+      <div class="deco-dot"></div>
+      <div class="accent-line"></div>
+      <div class="name-ja">比志 佳代</div>
+      <div class="name-handle">web3: ウォーターサーバー</div>
+      <div class="affiliation">千葉工業大学<br>情報変革科学部 情報工学科</div>
+    </div>
+    <div class="card card-back">
+      <div class="green-bar"></div>
+      <div class="back-left">
+        <div class="back-label">Contact</div>
+        <div class="back-email">s24g1115nm@chibatech.ac.jp</div>
+        <div class="back-name-small">比志 佳代 ── 千葉工業大学</div>
+      </div>
+      <div class="back-right">
+        <div class="qr-wrap"><img src="assets/qr_card.png" alt="デジタル名刺 QR"></div>
+        <div class="qr-label">デジタル名刺</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5段目 -->
+  <div class="row">
+    <div class="card card-front">
+      <div class="deco"></div>
+      <div class="deco-dot"></div>
+      <div class="accent-line"></div>
+      <div class="name-ja">比志 佳代</div>
+      <div class="name-handle">web3: ウォーターサーバー</div>
+      <div class="affiliation">千葉工業大学<br>情報変革科学部 情報工学科</div>
+    </div>
+    <div class="card card-back">
+      <div class="green-bar"></div>
+      <div class="back-left">
+        <div class="back-label">Contact</div>
+        <div class="back-email">s24g1115nm@chibatech.ac.jp</div>
+        <div class="back-name-small">比志 佳代 ── 千葉工業大学</div>
+      </div>
+      <div class="back-right">
+        <div class="qr-wrap"><img src="assets/qr_card.png" alt="デジタル名刺 QR"></div>
+        <div class="qr-label">デジタル名刺</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
