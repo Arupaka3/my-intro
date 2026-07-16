@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>比志 佳代 — Digital Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0a1a0a 0%, #1b3a1b 50%, #0d2b0d 100%);
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 380px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+}
+
+.card-header {
+  background: linear-gradient(135deg, #1b5e20, #2e7d32);
+  padding: 32px 24px 24px;
+  text-align: center;
+  position: relative;
+}
+
+.card-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.3);
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.name {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.handle {
+  color: rgba(255,255,255,0.6);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.affiliation {
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+.card-body {
+  padding: 28px 24px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  margin-bottom: 12px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.info-item:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-1px);
+}
+
+.info-item:active {
+  transform: scale(0.98);
+}
+
+.info-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.icon-email { background: rgba(76,175,80,0.2); }
+.icon-product { background: rgba(33,150,243,0.2); }
+.icon-web { background: rgba(156,39,176,0.2); }
+
+.info-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  font-weight: 700;
+}
+
+.info-value {
+  font-size: 14px;
+  color: #fff;
+  font-weight: 600;
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+.card-footer {
+  padding: 0 24px 28px;
+}
+
+.download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+.download-btn:hover { opacity: 0.9; }
+.download-btn:active { transform: scale(0.97); }
+
+.download-btn svg {
+  width: 20px;
+  height: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="card-header">
+    <img src="assets/avatar.png" alt="ウォーターサーバー" class="avatar">
+    <div class="name">比志 佳代</div>
+    <div class="handle">web3: ウォーターサーバー</div>
+    <div class="affiliation">千葉工業大学<br>情報変革科学部 情報工学科</div>
+  </div>
+
+  <div class="card-body">
+    <a href="mailto:s24g1115nm@chibatech.ac.jp" class="info-item">
+      <div class="info-icon icon-email">&#9993;</div>
+      <div>
+        <div class="info-label">Email</div>
+        <div class="info-value">s24g1115nm@chibatech.ac.jp</div>
+      </div>
+    </a>
+
+    <a href="https://yorimichi-log.vercel.app" class="info-item" target="_blank" rel="noopener">
+      <div class="info-icon icon-product">&#128204;</div>
+      <div>
+        <div class="info-label">Product</div>
+        <div class="info-value">よりみちログ</div>
+      </div>
+    </a>
+
+    <a href="https://arupaka3.github.io/my-intro/" class="info-item" target="_blank" rel="noopener">
+      <div class="info-icon icon-web">&#127760;</div>
+      <div>
+        <div class="info-label">Portfolio</div>
+        <div class="info-value">自己紹介サイト</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="card-footer">
+    <button class="download-btn" onclick="downloadVCard()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      連絡先を保存
+    </button>
+  </div>
+</div>
+
+<script>
+function downloadVCard() {
+  var vcard = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'N:比志;佳代;;;',
+    'FN:比志 佳代',
+    'ORG:千葉工業大学 情報変革科学部 情報工学科',
+    'EMAIL:s24g1115nm@chibatech.ac.jp',
+    'URL:https://arupaka3.github.io/my-intro/',
+    'NOTE:web3: ウォーターサーバー',
+    'END:VCARD'
+  ].join('\r\n');
+
+  var blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'hishi_kayo.vcf';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>
